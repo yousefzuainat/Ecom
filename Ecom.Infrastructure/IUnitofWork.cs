@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Ecom.Infrastructure
 {
-    internal interface UnitofWork
+    public interface IUnitofWork
     {
         public IProductRepostiry ProductRepostiry { get; }
 

@@ -18,7 +18,7 @@ namespace Ecom.Infrastructure
          //services.AddScoped<IProductRepostiry, ProductRepostiry>();
          //services.AddScoped<IphotoRepostiry, PhotoRepostiry>();
 
-            services.AddScoped<UnitofWork, UintofWork>();
+            services.AddScoped<IUnitofWork, UintofWork>();
 
             services.AddDbContext<AppDbContext>(options =>
             {

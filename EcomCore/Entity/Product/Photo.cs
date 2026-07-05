@@ -10,8 +10,10 @@ namespace Ecom.Core.Entity.Product
         public String ImgName { get; set; }
 
         public int ProductId { get; set; }
-        [ForeignKey(nameof(ProductId))]
+        //[ForeignKey(nameof(ProductId))]
 
-        public virtual Product Product { get; set; } // Navigation property to the Product entity & Lazy loading enabled
+        //public virtual Product Product { get; set; } 
+        // Navigation property to the Product entity & Lazy loading enabled
     }
+
 }

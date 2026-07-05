@@ -11,7 +11,8 @@ namespace Ecom.Core.Entity.Product
         public String Description { get; set; }
 
 
-        public virtual ICollection<Product> Products { get; set; } = new HashSet<Product>(); // Navigation property to the Product entity & Lazy loading enabled
+        //public virtual ICollection<Product> Products { get; set; } = new HashSet<Product>();
+        // Navigation property to the Product entity & Lazy loading enabled
 
     }
 }

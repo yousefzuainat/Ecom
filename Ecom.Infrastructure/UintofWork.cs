@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Ecom.Infrastructure
 {
-    public class UintofWork : UnitofWork
+    public class UintofWork : IUnitofWork
     {
         private readonly AppDbContext context;
         public IProductRepostiry ProductRepostiry { get; }
