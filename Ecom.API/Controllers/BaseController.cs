@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+using AutoMapper;
+using Ecom.Core.interfaces;
 using Ecom.Infrastructure;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;

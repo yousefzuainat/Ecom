@@ -1,9 +1,12 @@
 using Ecom.Core.interfaces;
+using Ecom.Core.Serviecs;
 using Ecom.Infrastructure.Data;
 using Ecom.Infrastructure.Repositries;
+using Ecom.Infrastructure.Repositries.Service;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 
 namespace Ecom.Infrastructure
@@ -20,7 +23,10 @@ namespace Ecom.Infrastructure
 
             services.AddScoped<IUnitofWork, UintofWork>();
 
-            services.AddDbContext<AppDbContext>(options =>
+            services.AddSingleton<IImagesManagmentService, ImagesManagmentService>();
+            services.AddSingleton<IFileProvider>(new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(),"wwwroot")));
+        
+        services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(config.GetConnectionString("DefaultConnection"));
             });

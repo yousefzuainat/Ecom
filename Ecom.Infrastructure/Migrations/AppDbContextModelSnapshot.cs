@@ -104,7 +104,10 @@ namespace Ecom.Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<decimal>("Price")
+                    b.Property<decimal>("NewPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("OldPrice")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
@@ -120,35 +123,29 @@ namespace Ecom.Infrastructure.Migrations
                             CategoryId = 1,
                             Description = "Test description 1",
                             Name = "test 1",
-                            Price = 0m
+                            NewPrice = 0m,
+                            OldPrice = 0m
                         });
                 });
 
             modelBuilder.Entity("Ecom.Core.Entity.Product.Photo", b =>
                 {
-                    b.HasOne("Ecom.Core.Entity.Product.Product", "Product")
+                    b.HasOne("Ecom.Core.Entity.Product.Product", null)
                         .WithMany("Photos")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Ecom.Core.Entity.Product.Product", b =>
                 {
                     b.HasOne("Ecom.Core.Entity.Product.Category", "Category")
-                        .WithMany("Products")
+                        .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Category");
-                });
-
-            modelBuilder.Entity("Ecom.Core.Entity.Product.Category", b =>
-                {
-                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("Ecom.Core.Entity.Product.Product", b =>

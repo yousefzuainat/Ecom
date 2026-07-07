@@ -1,9 +1,9 @@
-﻿using Ecom.Core.interfaces;
+using Ecom.Core.interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Ecom.Infrastructure
+namespace Ecom.Core.interfaces
 {
     public interface IUnitofWork
     {

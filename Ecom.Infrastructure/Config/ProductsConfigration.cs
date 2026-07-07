@@ -1,4 +1,4 @@
-﻿using Ecom.Core.Entity.Product;
+using Ecom.Core.Entity.Product;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -19,12 +19,16 @@ namespace Ecom.Infrastructure.Config
                 .IsRequired()
                 .HasMaxLength(500);
 
-            builder.Property(p => p.Price)
-                .HasConversion<decimal>()
+            builder.Property(p => p.NewPrice)
+                .HasColumnType("decimal(18,2)")
+                .IsRequired();
+
+            builder.Property(p => p.OldPrice)
+                .HasColumnType("decimal(18,2)")
                 .IsRequired();
 
             builder.HasData(
-                     new Product { Id = 1, Name = "test 1", Description = "Test description 1", Price = 0m, CategoryId = 1 }
+                     new Product { Id = 1, Name = "test 1", Description = "Test description 1", NewPrice = 0m, OldPrice = 0m, CategoryId = 1 }
                 );
 
         }

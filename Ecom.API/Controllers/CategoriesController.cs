@@ -1,7 +1,8 @@
-﻿using AutoMapper;
+using AutoMapper;
 using Ecom.API.Helper;
 using Ecom.Core.DTO;
 using Ecom.Core.Entity.Product;
+using Ecom.Core.interfaces;
 using Ecom.Infrastructure;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;

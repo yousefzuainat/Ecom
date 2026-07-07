@@ -11,7 +11,6 @@ namespace Ecom.Core.Entity.Product
 
         public String Description { get; set; }
 
-        public decimal Price { get; set; }
 
         public int CategoryId { get; set; }
 
@@ -19,6 +18,11 @@ namespace Ecom.Core.Entity.Product
         public virtual Category Category { get; set; } // Navigation property to the Category entity & Lazy loading enabled
 
         public virtual List<Photo> Photos { get; set; }
+
+
+        public decimal NewPrice { get; set; }
+
+        public decimal OldPrice { get; set; }
 
     }
 }

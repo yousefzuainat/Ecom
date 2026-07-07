@@ -1,6 +1,7 @@
-﻿using AutoMapper;
+using AutoMapper;
 using Ecom.API.Helper;
 using Ecom.Core.DTO;
+using Ecom.Core.interfaces;
 using Ecom.Infrastructure;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -62,7 +63,30 @@ namespace Ecom.API.Controllers
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, "An error occurred while processing your request");
             }
-        }   
+        }
+
+        [HttpPost("AddProducts")]
+        public async Task <IActionResult> AddProducts(AddProudctDTO addProudctDTO)
+        {
+            try
+            {
+                var result = await work.ProductRepostiry.AddAsync(addProudctDTO);
+                if (result)
+                {
+                    return Ok(new ResponApi(200, "Product added successfully"));
+                }
+                return BadRequest(new ResponApi(400, "Failed to add product"));
+            }
+            catch (Exception ex)
+            {
+                var message = ex.InnerException != null ? $"{ex.Message} Inner Exception: {ex.InnerException.Message}" : ex.Message;
+                return BadRequest(new ResponApi (  400 , $"Error adding product: {message}") );
+            }
+
+        }
+
+
+        
 
     }
 }
